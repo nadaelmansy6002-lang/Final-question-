@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك أسئلة Evidence-Based Practice الشامل (2023–2026)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #18202c;
+      --muted: #5c677d;
+      --primary: #1d4ed8;
+      --primary-soft: #e8efff;
+      --ok-bg: #dcfce7;
+      --ok-border: #16a34a;
+      --ok-text: #14532d;
+      --bad-bg: #fee2e2;
+      --bad-border: #dc2626;
+      --bad-text: #7f1d1d;
+      --border: #dce2ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 20px auto 64px;
+      padding: 0 14px;
+    }
+
+    header.topbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    h1 { margin: 0; font-size: 1.18rem; }
+    .subtitle { color: var(--muted); font-size: 0.86rem; margin-top: 2px; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    button, select.filter-select {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stat {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      text-align: center;
+      background: #fafbfd;
+    }
+
+    .stat .num { font-size: 1.2rem; font-weight: 800; }
+    .stat .lbl { font-size: 0.78rem; color: var(--muted); }
+    .stat.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .stat.bad { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    .progress-wrap {
+      width: 100%;
+      height: 9px;
+      background: #e5e9f2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .section-title {
+      margin: 24px 0 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 11px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .en-text {
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .options { display: grid; gap: 7px; }
+
+    .opt-btn {
+      width: 100%;
+      direction: ltr;
+      text-align: left;
+      unicode-bidi: isolate;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 500;
+      font-size: 0.93rem;
+    }
+
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); font-weight: 700; }
+
+    .feedback { margin-top: 8px; font-size: 0.86rem; font-weight: 600; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { color: var(--ok-text); }
+    .feedback.bad { color: var(--bad-text); }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .match-row:last-child { border-bottom: none; }
+
+    select.match-select {
+      direction: ltr;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.88rem;
+    }
+    select.match-select.correct { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    select.match-select.wrong { background: var(--bad-bg); border-color: var(--bad-border); color: var(--bad-text); }
+
+    @media (max-width: 640px) {
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .match-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="title-row">
+        <div>
+          <h1>بنك أسئلة Evidence-Based Practice الشامل (2023–2026)</h1>
+          <div class="subtitle">فاينال 2023 + فاينال 2024 + فاينال 2025 + كويزات + أسئلة د. هالة ود. لواحظ والدكتور 2026</div>
+        </div>
+        <div class="controls">
+          <select id="sectionFilter" class="filter-select" onchange="changeFilter()">
+            <option value="ALL">كل الأقسام</option>
+          </select>
+          <button class="primary" onclick="shuffleQuestions()">خلط الأسئلة</button>
+          <button onclick="resetQuiz()">إعادة المحاولة</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat ok"><div class="num" id="correctCount">0</div><div class="lbl">صح</div></div>
+        <div class="stat bad"><div class="num" id="wrongCount">0</div><div class="lbl">خطأ</div></div>
+        <div class="stat"><div class="num" id="remCount">0</div><div class="lbl">المتبقي</div></div>
+        <div class="stat"><div class="num" id="pctCount">0%</div><div class="lbl">نسبة الإنجاز</div></div>
+      </div>
+
+      <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+    </header>
+
+    <div class="section-title">الاختيار من متعدد (MCQ)</div>
+    <div id="mcqContainer"></div>
+
+    <div class="section-title">صح أو خطأ (True / False)</div>
+    <div id="tfContainer"></div>
+
+    <div class="section-title">التوصيل (Matching - Final 2023)</div>
+    <div class="q-card" id="matchContainer"></div>
+  </div>
+
+  <script>
+    const mcqData = [
+      // --- فاينال ٢٠٢٥ ---
+      { id: "F25-1", sec: "فاينال ٢٠٢٥", q: "1. How do nurses in hospitals keep up with the times and evidence-based practice?", opts: ["a. They read updated literature", "b. They are creatures of habit-they don't change.", "c. They learn from their professional development specialist or education coordinator.", "d. They learn from other healthcare providers."], ans: 2 },
+      { id: "F25-2", sec: "فاينال ٢٠٢٥", q: "2. What is the best source to use when conducting a level 1 systematic meta-analysis of the literature?", opts: ["a. An electronic database", "b. Doctoral dissertations", "c. The Cochrane Statistical Methods.", "d. An electronic database and Doctoral dissertation"], ans: 2 },
+      { id: "F25-3", sec: "فاينال ٢٠٢٥", q: "3. Nursing research is significant to the profession of nursing because it promotes what?", opts: ["a. More specifically defined nursing practice responsibilities", "b. Decreased responsibility, within the practice of nursing", "c. Generation of a specialized body of nursing knowledge for use in nursing practice.", "d. Decreased accountability within the practice of nursing"], ans: 2 },
+      { id: "F25-4", sec: "فاينال ٢٠٢٥", q: "4. In adult female taking hormonal contraceptive method, what is the probability of getting breast cancer? This question relates to:", opts: ["a. Intervention", "b. Diagnosis", "c. Frequency", "d. Etiology"], ans: 3 },
+      { id: "F25-5", sec: "فاينال ٢٠٢٥", q: "5. A researcher divides healthy individuals into smokers and non-smokers and relates that to lung cancer occurrence. Study design:", opts: ["a. Case-series", "b. Ecological study", "c. Cohort study", "d. Cross-sectional study"], ans: 2 },
+      { id: "F25-6", sec: "فاينال ٢٠٢٥", q: "6. Disadvantages of case control studies include all of the following EXCEPT:", opts: ["a. Difficulty in selecting control groups", "b. Risk of bias is increased", "c. Cannot prove causality", "d. Not suitable for rare conditions"], ans: 3 },
+      { id: "F25-7", sec: "فاينال ٢٠٢٥", q: "7. To assess risk factors of having a child with Down syndrome, utilize:", opts: ["a. Cohort study", "b. Case Control study", "c. Qualitative studies", "d. RCT"], ans: 1 },
+      { id: "F25-8", sec: "فاينال ٢٠٢٥", q: "8. One advantage of Meta analysis is Precision which means:", opts: ["a. Relies on statistical formulas", "b. Ability to draw conclusions about how big an effect an intervention has", "c. Probability of detecting a true relationship between variables", "d. Easiness in selecting control group"], ans: 1 },
+      { id: "F25-9", sec: "فاينال ٢٠٢٥", q: "9. Which statement reflects the meaning of measurement error?", opts: ["a. Occurs if outcomes are measured in different strategies for all subjects", "b. Can occur if outcome assessor knows which group the subject is in", "c. Reflects how subjects behave and report symptoms", "d. Reflects human tendency to push results in predicted direction"], ans: 0 },
+      { id: "F25-10", sec: "فاينال ٢٠٢٥", q: "10. Are constant low-pressure beds more effective than high specification foam mattresses in reducing pressure ulcer? Missed element:", opts: ["a. Population", "b. Intervention", "c. Outcome", "d. Comparison"], ans: 0 },
+      { id: "F25-11", sec: "فاينال ٢٠٢٥", q: "11. Are warm compresses more effective than cold compresses in reducing episiotomy pain? Most appropriate design:", opts: ["a. Cross-sectional", "b. Cohort", "c. Case-control", "d. RCT"], ans: 3 },
+      { id: "F25-12", sec: "فاينال ٢٠٢٥", q: "12. In adult female with HPV, what is the probability of getting cervical cancer? Category:", opts: ["a. Intervention", "b. Diagnosis", "c. Frequency", "d. Prognosis"], ans: 3 },
+      { id: "F25-13", sec: "فاينال ٢٠٢٥", q: "13. To examine the effect of heart disease during pregnancy on mode of delivery, best design:", opts: ["a. Cohort studies", "b. Case Control", "c. Qualitative studies", "d. RCT"], ans: 0 },
+      { id: "F25-14", sec: "فاينال ٢٠٢٥", q: "14. Optimal study design to answer a clinical question about effectiveness of an intervention:", opts: ["a. Randomized controlled trial", "b. Cohort studies", "c. Case-control studies", "d. Cross-sectional study"], ans: 0 },
+      { id: "F25-15", sec: "فاينال ٢٠٢٥", q: "15. For pregnant women, is oral glucose tolerance test as accurate as HbA1c for diagnosing gestational diabetes? Category:", opts: ["a. Intervention", "b. Diagnosis", "c. Frequency", "d. Prognosis"], ans: 1 },
+      { id: "F25-16", sec: "فاينال ٢٠٢٥", q: "16. Among 50 HCV patients, 35 detected by ELISA and 15 not. This gives:", opts: ["a. True negative", "b. Sensitivity", "c. False positive", "d. Specificity"], ans: 1 },
+      { id: "F25-17", sec: "فاينال ٢٠٢٥", q: "17. Statistical measure used to exclude that treatment effect occurred by chance:", opts: ["a. Number needed to harm", "b. Number needed to treat", "c. P value", "d. Odds ratio"], ans: 2 },
+      { id: "F25-18", sec: "فاينال ٢٠٢٥", q: "18. What is the incidence of postpartum hemorrhage among multiparous women? Category:", opts: ["a. Intervention", "b. Diagnosis", "c. Frequency", "d. Prognosis"], ans: 2 },
+      { id: "F25-19", sec: "فاينال ٢٠٢٥", q: "19. Which statement reflects measurement bias?", opts: ["a. Occurs if outcome assessor knows which group the subject is in", "b. Reflects human tendency to push results in predicted direction", "c. Occurs if outcomes are measured in different strategies for all subjects", "d. Can be avoided by single blinding approach"], ans: 0 },
+      { id: "F25-20", sec: "فاينال ٢٠٢٥", q: "20. To make 'massage' and 'no massage' groups equal with respect to extraneous characteristics, utilize:", opts: ["a. Single blinding", "b. Intention to treat analysis", "c. Random assignment", "d. Double blinding"], ans: 2 },
+      { id: "F25-21", sec: "فاينال ٢٠٢٥", q: "21. To ensure the study sample is homogenous, perform:", opts: ["a. Select subjects randomly", "b. Ensure study groups are large enough", "c. Apply intention to treat principle", "d. Apply relevant inclusion/exclusion criteria"], ans: 3 },
+      { id: "F25-22", sec: "فاينال ٢٠٢٥", q: "22. Intention to treat analysis means:", opts: ["a. Attention given to treatment group", "b. Analyze only subjects who complete treatment", "c. Subjects analyzed in the groups to which they were randomized", "d. Exclude subjects with adverse effects"], ans: 2 },
+      { id: "F25-23", sec: "فاينال ٢٠٢٥", q: "23. Which is true about allocation concealment?", opts: ["a. Prevents selection bias", "b. Maintains comparable groups", "c. Ensures representative sample", "d. Patient/physician is blinded"], ans: 0 },
+      { id: "F25-24", sec: "فاينال ٢٠٢٥", q: "24. When a diagnostic test is 80% sensitive, this means:", opts: ["a. Detects 20% with disease", "b. Has 20% false positive results", "c. Has 20% false negative results", "d. Detects 80% without disease"], ans: 2 },
+      { id: "F25-25", sec: "فاينال ٢٠٢٥", q: "25. One method to maintain comparable treatment and control groups:", opts: ["a. Intention to treat analysis", "b. Random assignment", "c. Inclusion/exclusion criteria", "d. Random sample"], ans: 1 },
+      { id: "F25-26", sec: "فاينال ٢٠٢٥", q: "26. If threshold is 0.05 and p-value is 0.03, this means:", opts: ["a. Intervention is not effective", "b. Accept null hypothesis", "c. Result is statistically significant", "d. Probability by chance > 5%"], ans: 2 },
+      { id: "F25-27", sec: "فاينال ٢٠٢٥", q: "27. Which statement is true about placebo effect?", opts: ["a. Measurable improvement from actual treatment", "b. Effect attributable to expectation that treatment will work", "c. Control group should not receive placebo", "d. More common when treatment compared with placebo"], ans: 1 },
+      { id: "F25-28", sec: "فاينال ٢٠٢٥", q: "28. Which is NOT true about specificity of a diagnostic test?", opts: ["a. Avoids false positive result", "b. Ability to exclude non-diseased person", "c. Low specificity declares disease present when not", "d. Implication of low specificity is missing disease"], ans: 3 },
+      { id: "F25-29", sec: "فاينال ٢٠٢٥", q: "29. If threshold is 0.05 and p-value is 0.14:", opts: ["a. Reject null hypothesis", "b. Accept null hypothesis", "c. Statistically significant", "d. Probability by chance < 5%"], ans: 1 },
+      { id: "F25-30", sec: "فاينال ٢٠٢٥", q: "30. In adult male with inguinal hernia, what is the increased risk of strangulation? Category:", opts: ["a. Intervention", "b. Diagnosis", "c. Frequency", "d. Prognosis"], ans: 3 },
+      { id: "F25-31", sec: "فاينال ٢٠٢٥", q: "31. Nurses must verify that information supporting clinical care is:", opts: ["a. Detailed", "b. Simple", "c. Applicable", "d. Attractive"], ans: 2 },
+      { id: "F25-32", sec: "فاينال ٢٠٢٥", q: "32. Here is a sample synthesis table:", opts: ["a. Impact on design", "b. Impact on outcomes", "c. Impact on tools", "d. Impact on data collection"], ans: 1 },
+      { id: "F25-33", sec: "فاينال ٢٠٢٥", q: "33. Word-for-word text from original source in quotation marks is:", opts: ["a. Paraphrase", "b. Summary", "c. Quotation", "d. Summarizing"], ans: 2 },
+      { id: "F25-34", sec: "فاينال ٢٠٢٥", q: "34. 'Discrimination is when people are denied their rights...' is a:", opts: ["a. Weak summary", "b. Strong summary", "c. Paraphrase", "d. Summary"], ans: 1 },
+      { id: "F25-35", sec: "فاينال ٢٠٢٥", q: "35. Learning is:", opts: ["a. Level 1 of evaluation", "b. Level 2 of evaluation", "c. Level 3 of evaluation", "d. Level 4 of evaluation"], ans: 1 },
+      { id: "F25-36", sec: "فاينال ٢٠٢٥", q: "36. Cannot provide informed consent in the event of:", opts: ["a. Acute head trauma", "b. Anemia", "c. Diabetes mellitus", "d. Headache"], ans: 0 },
+      { id: "F25-37", sec: "فاينال ٢٠٢٥", q: "37. The description is framed as an answerable question is:", opts: ["a. EBP Step 0", "b. EBP Step 1", "c. EBP Step 2", "d. EBP Step 3"], ans: 1 },
+      { id: "F25-38", sec: "فاينال ٢٠٢٥", q: "38. Enables critical care nurses with similar care issues to understand what succeeded/failed:", opts: ["a. EBP Step 3", "b. EBP Step 4", "c. EBP Step 5", "d. EBP Step 6"], ans: 3 },
+      { id: "F25-39", sec: "فاينال ٢٠٢٥", q: "39. Critical appraisal helps nurses understand literature so they can:", opts: ["a. Design it", "b. Collect it", "c. Analyze it", "d. Implement it"], ans: 3 },
+      { id: "F25-40", sec: "فاينال ٢٠٢٥", q: "40. Rapid critical appraisal using two tools to determine if study is worthy of keeping:", opts: ["a. Phase 1", "b. Phase 2", "c. Phase 3", "d. Phase 4"], ans: 0 },
+      { id: "F25-41", sec: "فاينال ٢٠٢٥", q: "41. Key Elements to Foster EBP are:", opts: ["a. Always question current practices", "b. Integrate EBP as standard/mission", "c. EBP mentors available to help", "d. All answers are true"], ans: 3 },
+      { id: "F25-42", sec: "فاينال ٢٠٢٥", q: "42. Level VII of evidence is:", opts: ["a. Case-control or cohort", "b. Systematic reviews of qualitative", "c. Single descriptive/qualitative", "d. Evidence from expert opinions"], ans: 3 },
+      { id: "F25-43", sec: "فاينال ٢٠٢٥", q: "43. What sources of evidence are at the top of the hierarchy?", opts: ["a. Case control studies", "b. Randomized control trials", "c. Systematic reviews", "d. Case studies"], ans: 2 },
+      { id: "F25-44", sec: "فاينال ٢٠٢٥", q: "44. Systematic approach to investigating a topic to gain knowledge:", opts: ["a. Research design", "b. Research theory", "c. Research hypothesis", "d. Research process"], ans: 3 },
+      { id: "F25-45", sec: "فاينال ٢٠٢٥", q: "45. Which is NOT correct about the importance of Research Process?", opts: ["a. Lacks a Framework for Investigation", "b. Promotes Critical Thinking", "c. Contributes to Innovation", "d. Supports Informed Decision-Making"], ans: 0 },
+      { id: "F25-46", sec: "فاينال ٢٠٢٥", q: "46. First step in the research process:", opts: ["a. Literature review", "b. Problem identification", "c. Hypothesis testing", "d. Data collection"], ans: 1 },
+      { id: "F25-47", sec: "فاينال ٢٠٢٥", q: "47. 'Analyzing collected data using statistical/qualitative techniques' is:", opts: ["a. Literature review", "b. Problem identification", "c. Hypothesis testing", "d. Data analysis"], ans: 3 },
+      { id: "F25-48", sec: "فاينال ٢٠٢٥", q: "48. Gathering relevant data via surveys, interviews, or observations:", opts: ["a. Hypothesis testing", "b. Data collection", "c. Literature review", "d. Problem identification"], ans: 1 },
+      { id: "F25-49", sec: "فاينال ٢٠٢٥", q: "49. Which is NOT a benefit of good research?", opts: ["a. Critical Thinking", "b. Problem-Solving", "c. Improved Memory", "d. Data Analysis"], ans: 2 },
+      { id: "F25-50", sec: "فاينال ٢٠٢٥", q: "50. Final step in the research process:", opts: ["a. Data collection", "b. Data analysis", "c. Conclusion and recommendation", "d. Literature review"], ans: 2 },
+      { id: "F25-51", sec: "فاينال ٢٠٢٥", q: "51. Methods producing consistent results is known as:", opts: ["a. Reliability", "b. Validity", "c.
